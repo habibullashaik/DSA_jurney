@@ -1,0 +1,61 @@
+from collections import defaultdict
+
+def groupAnagrams(strs):
+    """
+    Group words that are anagrams of each other.
+
+    Approach:
+    - Create a frequency array of size 26 for each word.
+    - The index (0-25) represents letters 'a' to 'z'.
+    - Convert the frequency list into a tuple so it can be used
+      as a dictionary key.
+    - Words with the same character frequency belong to the same group.
+
+    Time Complexity:
+        O(n * k)
+        n = number of words
+        k = average length of each word
+
+    Space Complexity:
+        O(n * k)
+
+    Example:
+        Input:
+            ["act", "cat", "pots", "tops", "stop", "hat"]
+
+        Output:
+            [["act", "cat"], ["pots", "tops", "stop"], ["hat"]]
+    """
+
+    # Dictionary:
+    # Key   -> Character frequency tuple
+    # Value -> List of anagrams
+    groups = defaultdict(list)
+
+    # Process every word
+    for word in strs:
+
+        # Frequency array for characters a-z
+        count = [0] * 26
+
+        # Count each character
+        for ch in word:
+            # Convert character into an index
+            # a -> 0
+            # b -> 1
+            # c -> 2
+            # ...
+            # z -> 25
+            index = ord(ch) - ord('a')
+            count[index] += 1
+
+        # Lists cannot be dictionary keys because they are mutable.
+        # Convert the frequency list into an immutable tuple.
+        groups[tuple(count)].append(word)
+
+    return list(groups.values())
+
+
+# Example
+strs = ["act", "pots", "tops", "cat", "stop", "hat"]
+print(groupAnagrams(strs))
